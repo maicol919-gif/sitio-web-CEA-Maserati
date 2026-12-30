@@ -192,6 +192,19 @@ var formularioAsesoria = document.getElementById("contactForm");
 if (formularioAsesoria !== null) {
   formularioAsesoria.addEventListener("submit", enviarFormularioAsesoria);
 
+  var botonEnviarAsesoria = formularioAsesoria.querySelector('button[type="submit"]');
+  if (botonEnviarAsesoria !== null) {
+    botonEnviarAsesoria.textContent = "Abrir WhatsApp";
+  }
+
+  formularioAsesoria.addEventListener("input", function () {
+    var confirmacion = document.getElementById("chatConfirmacion");
+    if (confirmacion !== null) {
+      confirmacion.classList.add("d-none");
+      confirmacion.textContent = "";
+    }
+  });
+
   var telefonoAsesoria = document.getElementById("telefonoAsesoria");
 
   if (telefonoAsesoria !== null) {
@@ -279,27 +292,38 @@ function enviarFormularioAsesoria(event) {
   var nombre = document.getElementById("nombre").value.trim();
   var telefono = document.getElementById("telefonoAsesoria").value.trim();
 
+  var mensaje = document.getElementById("mensaje").value.trim();
+  var textoWA = "Hola, soy " + nombre + ". Mi teléfono es " + telefono + ".";
+  if (mensaje !== "") {
+    textoWA = textoWA + " " + mensaje;
+  } else {
+    textoWA = textoWA + " Quisiera información sobre los cursos de conducción.";
+  }
+  var urlWA = "https://wa.me/573113186629?text=" + encodeURIComponent(textoWA);
+
+  // Abrir WhatsApp directamente durante el clic. La solicitud solo se
+  // envía cuando el usuario pulsa Enviar dentro de WhatsApp.
   if (mensajeConfirmacion !== null) {
+    mensajeConfirmacion.classList.remove("alert-success", "d-none");
+    mensajeConfirmacion.classList.add("alert-info");
     mensajeConfirmacion.textContent =
-      "Gracias " + nombre + ". Te contactaremos al " + telefono + " pronto.";
-    mensajeConfirmacion.classList.remove("d-none");
+      "Tu solicitud aún no se ha enviado. Pulsa Enviar en WhatsApp. Si no se abrió, ";
+    var enlace = document.createElement("a");
+    enlace.href = urlWA;
+    enlace.target = "_blank";
+    enlace.rel = "noopener noreferrer";
+    enlace.className = "alert-link";
+    enlace.textContent = "abre WhatsApp aquí";
+    mensajeConfirmacion.appendChild(enlace);
+    mensajeConfirmacion.appendChild(document.createTextNode("."));
   }
 
-  var nombre2 = nombre;
-  var telefono2 = telefono;
-  var mensaje2 = document.getElementById("mensaje").value.trim();
-
-  setTimeout(function() {
-    var textoWA = "Hola, soy " + nombre2 + ". Mi teléfono es " + telefono2 + ".";
-    if (mensaje2 !== "") {
-      textoWA = textoWA + " " + mensaje2;
-    } else {
-      textoWA = textoWA + " Quisiera información sobre los cursos de conducción.";
-    }
-    window.open("https://wa.me/573113186629?text=" + encodeURIComponent(textoWA), "_blank");
-  }, 800);
-
-  formulario.reset();
+  try {
+    window.open(urlWA, "_blank", "noopener,noreferrer");
+  } catch (error) {
+    // El enlace alternativo sigue disponible si el navegador bloquea la apertura.
+  }
+  // Conservar los datos para poder reintentar sin rellenar el formulario.
 }
 
 // efecto para el boton de accion
