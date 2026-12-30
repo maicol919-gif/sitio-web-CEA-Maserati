@@ -194,7 +194,7 @@ if (formularioAsesoria !== null) {
 
   var botonEnviarAsesoria = formularioAsesoria.querySelector('button[type="submit"]');
   if (botonEnviarAsesoria !== null) {
-    botonEnviarAsesoria.textContent = "Abrir WhatsApp";
+    botonEnviarAsesoria.textContent = "Solicitar asesoría por WhatsApp";
   }
 
   formularioAsesoria.addEventListener("input", function () {
@@ -307,7 +307,7 @@ function enviarFormularioAsesoria(event) {
     mensajeConfirmacion.classList.remove("alert-success", "d-none");
     mensajeConfirmacion.classList.add("alert-info");
     mensajeConfirmacion.textContent =
-      "Tu solicitud aún no se ha enviado. Pulsa Enviar en WhatsApp. Si no se abrió, ";
+      "¡Ya casi! Continúa en WhatsApp para enviar tu consulta. Si no se abrió, ";
     var enlace = document.createElement("a");
     enlace.href = urlWA;
     enlace.target = "_blank";
